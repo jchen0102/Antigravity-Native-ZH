@@ -1,0 +1,15 @@
+{
+  "name": "antigravity-native-zh",
+  "version": "0.1.0",
+  "description": "macOS launcher for Antigravity's built-in Simplified Chinese interface",
+  "private": true,
+  "author": "jchen0102",
+  "license": "MIT",
+  "repository": "github:jchen0102/Antigravity-Native-ZH",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "bash scripts/build.sh",
+    "doctor": "node src/doctor.cjs"
+  }
+}

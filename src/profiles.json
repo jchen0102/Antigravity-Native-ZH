@@ -1,0 +1,16 @@
+[
+  {
+    "version": "2.41.2",
+    "archiveSHA256": "e15441600d9bcd1e4237c83eed0981a77425f7ff1a51335685e08fb82e8bfe63",
+    "scriptSHA256": "2247c7df07f9863acd02d892f42d6f7510dca8bd547743c2d544a5f427185565",
+    "scriptBytes": 14952541,
+    "initializer": "dRe({enabled:MQe(T,()=>Y.then(vb=>vb.storageService)),appConfigLocale:window.__APP_CONFIG__?.locale||void 0})",
+    "functionName": "dRe",
+    "labels": {
+      "2096247590136943930": "设置",
+      "238067182687836859": "新建对话",
+      "2164994203841288531": "自动化",
+      "4704628596011741903": "外观"
+    }
+  }
+]
