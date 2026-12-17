@@ -2,7 +2,7 @@
 
 <h1 align="center">Antigravity Native ZH</h1>
 
-<p align="center"><strong>Antigravity macOS 汉化 · 优先使用内置简体中文，保留官方自动更新</strong></p>
+<p align="center"><strong>Antigravity macOS 汉化 · 优先使用内置简体中文，保留原版签名和更新设置</strong></p>
 <p align="center">
   <a href="https://github.com/jchen0102/Antigravity-Native-ZH/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jchen0102/Antigravity-Native-ZH/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-155364">
@@ -11,18 +11,22 @@
 </p>
 <p align="center">简体中文 · <a href="README.en.md">English</a> · <a href="docs/design.md">工作原理</a> · <a href="CHANGELOG.md">更新记录</a></p>
 
-**第一次用？** 复制下面这句话给能操作你 Mac 的编程 Agent，或者 [下载 v0.1.1 源码 ZIP](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.1.zip)，解压后双击 `Install.command`。
+> [!WARNING]
+> **安装前请了解账号风险。** 这是非官方实验项目，与 Google 无隶属关系。启动器保留原版应用和签名，但会通过本地调试管道在内存中修改界面脚本，或在页面中应用社区翻译。
+>
+> [Google Antigravity 附加服务条款第 6 条](https://antigravity.google/terms/)禁止修改或绕过运行环境。Google 未明确豁免这类界面汉化。若被认定违规，**Antigravity 访问权限可能被暂停**。如需避免这项风险，请直接使用 Google 原版。详见[风险、隐私与停用方式](SECURITY.md)。
+
+**首次安装** · 阅读风险说明后，可将下面的提示交给能操作你 Mac 的编程 Agent，或 [下载 v0.1.1 源码 ZIP](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.1.zip)，解压后双击 `Install.command`。
 
 ```text
-请按 https://github.com/jchen0102/Antigravity-Native-ZH/blob/v0.1.1/AGENTS.md 在我的 Mac 上安装并验证 Antigravity 中文启动器。保留原版签名、自动更新和当前会话，不启用后台重启。最后告诉我是原生中文、社区翻译，还是尚未确认。
+请阅读 https://github.com/jchen0102/Antigravity-Native-ZH/blob/main/AGENTS.md
+先说明运行时修改和 Antigravity 权限暂停风险。经我确认后，在我的 Mac 上安装并验证 v0.1.1。
+保留原版签名、更新设置和当前会话，不启用后台重启。最后报告实际语言状态。
 ```
 
 需要 macOS 13+、Google Antigravity 桌面原版、Node.js 22+ 和 Xcode Command Line Tools。[Agent 安装说明](AGENTS.md) · [手动构建](#从源码安装) · [卸载](#升级与移除)
 
 **安装后看哪里？** 点击菜单栏 **文** 查看最近一次检测结果。若 Antigravity 正在运行，安装器会保留当前窗口。等任务结束后正常退出，再打开 `~/Applications/Antigravity Native ZH.app`。想恢复原来的语言行为，退出后直接打开 Google 原版即可。
-
-> [!IMPORTANT]
-> 非官方实验项目，与 Google 无隶属关系。启动器使用本地调试管道，在内存中调整匹配的界面脚本。它不会覆盖或重签 Google 应用，也不修改官方更新设置。请在使用前阅读[安全边界](SECURITY.md)。
 
 ## 适配范围
 
@@ -46,6 +50,8 @@
 **为什么还有英文？** 内置词典覆盖有限。原生模式下，部分布局卡片和 Remote 等仍可能是英文。本项目只在主界面确认为英文时尝试社区翻译，不会在中文页面逐条补译。已有其他中文启动器可保留，每次只用一个入口打开客户端。
 
 ## 从源码安装
+
+直接跳到这里的读者，请先阅读[使用风险与免责声明](SECURITY.md)。签名检查和构建测试无法判定账号是否符合服务条款。
 
 先安装 [Google Antigravity 桌面版](https://antigravity.google/download)、Xcode Command Line Tools 和可信来源的 [Node.js 22+](https://nodejs.org/)。无需 sudo 或 npm 第三方依赖。请在可信的源码目录运行命令，保留 macOS 安全防护。
 
@@ -109,3 +115,4 @@ bash scripts/uninstall.sh
 - [Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization) 提供社区词典、界面翻译和管道处理的基础。衍生部分保留[上游 MIT 许可](vendor/community/LICENSE)。
 - [Antigravity-ZH](https://github.com/a3974892-cmd/Antigravity-ZH) 对内置语言包的探索启发了原生模式。本仓库没有复制其 Windows 脚本。
 - 本项目代码采用 [MIT 许可](LICENSE)。不分发 Google 客户端、完整界面脚本或官方词典。
+- Google、Antigravity 及相关商标和产品资源的权利归各自权利人所有。本项目按现状提供，使用前请自行评估[条款与风险](SECURITY.md)。

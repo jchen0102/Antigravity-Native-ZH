@@ -2,6 +2,12 @@
 
 仅在用户要求在本机安装或启用 Antigravity 中文界面时执行安装。只读咨询、代码开发或审阅仓库时不要安装。以用户授权和运行环境的权限为准。
 
+## 安装前的风险提示
+
+向用户说明本项目独立于 Google。启动器虽然不改写磁盘上的原版，仍会在运行时改动界面脚本或页面。[Google Antigravity 附加服务条款第 6 条](https://antigravity.google/terms/)禁止修改或绕过运行环境，未明确豁免此类汉化。若被认定违规，Antigravity 访问权限可能暂停。可选择直接使用原版。
+
+用户了解上述风险并确认继续后再安装或启动。只读检查无需安装。不得把签名有效、测试通过或内置词典可用描述为 Google 认可或账号安全保证。安装旧版时，请同时阅读[当前风险说明](https://github.com/jchen0102/Antigravity-Native-ZH/blob/main/SECURITY.md)，旧版压缩包中的文档可能较早。
+
 本项目是独立的 macOS 桌面启动器，依赖本地调试管道。安装目标是 `~/Applications/Antigravity Native ZH.app`。保持 Google 应用、官方更新、其他中文启动器、用户资料及后台任务原样。不要使用 sudo、重签原版、关闭系统防护或强制退出应用。
 
 ## 1. 选择环境
