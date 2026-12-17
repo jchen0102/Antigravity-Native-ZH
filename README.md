@@ -2,7 +2,7 @@
 
 <h1 align="center">Antigravity Native ZH</h1>
 
-<p align="center"><strong>让 Mac 上的 Antigravity 优先使用内置简体中文</strong></p>
+<p align="center"><strong>Antigravity macOS 汉化 · 优先使用内置简体中文，保留官方自动更新</strong></p>
 <p align="center">
   <a href="https://github.com/jchen0102/Antigravity-Native-ZH/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jchen0102/Antigravity-Native-ZH/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-155364">
@@ -11,7 +11,15 @@
 </p>
 <p align="center">简体中文 · <a href="README.en.md">English</a> · <a href="docs/design.md">工作原理</a> · <a href="CHANGELOG.md">更新记录</a></p>
 
-双击独立启动器，打开你已安装的 Google Antigravity。对已验证的版本，启动器会在本次启动中让界面加载自带的 `zh-CN.json`。你可以继续使用原来的账号和工作区。正常退出后直接打开 Google 原版，即可恢复原来的语言行为。
+**第一次用？** 复制下面这句话给能操作你 Mac 的编程 Agent，或者 [下载 v0.1.1 源码 ZIP](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.1.zip)，解压后双击 `Install.command`。
+
+```text
+请按 https://github.com/jchen0102/Antigravity-Native-ZH/blob/v0.1.1/AGENTS.md 在我的 Mac 上安装并验证 Antigravity 中文启动器。保留原版签名、自动更新和当前会话，不启用后台重启。最后告诉我是原生中文、社区翻译，还是尚未确认。
+```
+
+需要 macOS 13+、Google Antigravity 桌面原版、Node.js 22+ 和 Xcode Command Line Tools。[Agent 安装说明](AGENTS.md) · [手动构建](#从源码安装) · [卸载](#升级与移除)
+
+**安装后看哪里？** 点击菜单栏 **文** 查看最近一次检测结果。若 Antigravity 正在运行，安装器会保留当前窗口。等任务结束后正常退出，再打开 `~/Applications/Antigravity Native ZH.app`。想恢复原来的语言行为，退出后直接打开 Google 原版即可。
 
 > [!IMPORTANT]
 > 非官方实验项目，与 Google 无隶属关系。启动器使用本地调试管道，在内存中调整匹配的界面脚本。它不会覆盖或重签 Google 应用，也不修改官方更新设置。请在使用前阅读[安全边界](SECURITY.md)。
@@ -27,16 +35,34 @@
 
 在 Apple Silicon 的正式版 2.41.2 上，原型已验证内置词典加载、简中界面和社区回退。公开版已核对该版本的语言修改结果，并通过本机构建与隔离测试。Intel、其他版本及未来真实升级仍需验证。部分原生菜单、远程窗口、插件和产品名称可能保留英文。
 
+## 三个项目怎么选
+
+| 你想做什么 | 对应项目 |
+| --- | --- |
+| 在 Mac 上优先用 Google 内置的 `zh-CN.json`，保留签名和更新 | 本项目。匹配时在内存中选择简中，不替换应用文件 |
+| 在 Windows 使用客户端自带的中文语言包 | [Antigravity-ZH](https://github.com/a3974892-cmd/Antigravity-ZH)，提供 Windows 安装与还原工具 |
+| 使用社区持续维护的词典、完整汉化或跨平台工具 | [Antigravity-Chinese-Localization](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)，也提供 macOS 免改包启动方式 |
+
+**为什么还有英文？** 内置词典覆盖有限。原生模式下，部分布局卡片和 Remote 等仍可能是英文。本项目只在主界面确认为英文时尝试社区翻译，不会在中文页面逐条补译。已有其他中文启动器可保留，每次只用一个入口打开客户端。
+
 ## 从源码安装
 
-需要 macOS 13+、[Google Antigravity 桌面版](https://antigravity.google/download)、Xcode Command Line Tools 和可信来源的 [Node.js 22+](https://nodejs.org/)。无需 sudo 或 npm 第三方依赖。
+先安装 [Google Antigravity 桌面版](https://antigravity.google/download)、Xcode Command Line Tools 和可信来源的 [Node.js 22+](https://nodejs.org/)。无需 sudo 或 npm 第三方依赖。请在可信的源码目录运行命令，保留 macOS 安全防护。
+
+**首次安装** 可在终端复制下面一行。它固定到 v0.1.1，检查环境、运行测试、构建并安装。仅在原版未运行时请求打开，不会覆盖已有启动器。
 
 ```bash
-git clone https://github.com/jchen0102/Antigravity-Native-ZH.git
-cd Antigravity-Native-ZH
-npm run doctor
-npm test
-npm run build
+git clone --depth 1 --branch v0.1.1 https://github.com/jchen0102/Antigravity-Native-ZH.git Antigravity-Native-ZH-v0.1.1 && cd Antigravity-Native-ZH-v0.1.1 && bash Install.command
+```
+
+在已下载的源码目录里，运行 `bash Install.command --check` 只检查环境，运行 `bash Install.command --install-only` 安装但不打开应用。**需要逐步构建或参与开发** 时，可使用下面的主分支流程。
+
+```bash
+git clone https://github.com/jchen0102/Antigravity-Native-ZH.git &&
+cd Antigravity-Native-ZH &&
+npm run doctor &&
+npm test &&
+npm run build &&
 bash scripts/install.sh
 ```
 
@@ -68,7 +94,7 @@ Google 原版继续负责下载和安装更新。升级后如果恢复英文，�
 
 ## 升级与移除
 
-更新本项目时，先停用已开启的接管功能，退出启动器，再执行 `git pull --ff-only`、`npm run build`、`bash scripts/install.sh`。需要接管时重新启用，以更新本机指纹。
+更新本项目时，先停用本项目已开启的接管功能，退出启动器。使用 ZIP 或固定版本的用户请下载新版本源码到独立目录，使用主分支的用户可执行 `git pull --ff-only`。在更新后的目录运行 `npm run doctor && npm test && npm run build && bash scripts/install.sh`。需要接管时重新启用，以更新本机指纹。
 
 彻底移除时，先正常退出，再从源码目录执行以下命令。它将停用本项目的接管功能，并把本项目的启动器移入废纸篓。Google 客户端、其他中文启动器和对话数据保持原样。
 

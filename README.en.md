@@ -6,16 +6,26 @@ An independent macOS launcher for the Simplified Chinese resources bundled with 
 
 **Experimental, unaffiliated with Google.** A local debugging pipe has broad access to the app. Review the source before running it. See [the security notes](SECURITY.md). Some menus, plugins, remote windows and product names can remain in English.
 
+## Quick start
+
+Ask a coding agent running on your Mac to follow [AGENTS.md](AGENTS.md) or [download v0.1.1](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.1.zip), extract it and double-click `Install.command`.
+
+```text
+Follow https://github.com/jchen0102/Antigravity-Native-ZH/blob/v0.1.1/AGENTS.md to install and verify Antigravity Native ZH on my Mac. Preserve the Google signature, updates and my running session. Leave automatic relaunch disabled. Report native Chinese, community translation or unconfirmed.
+```
+
+The first-install entry point checks prerequisites, runs tests, builds locally and requests launch only when the original app is not running. It refuses to overwrite an existing launcher. From the source directory use `bash Install.command --check` for diagnostics only, or `bash Install.command --install-only` to skip opening the launcher. Keep macOS security protections enabled.
+
 ## Build on your Mac
 
 Requires macOS 13+, Xcode Command Line Tools, Node.js 22+ and the official [Antigravity desktop app](https://antigravity.google/download) in `/Applications` or `~/Applications`. No third-party npm packages are required.
 
 ```bash
-git clone https://github.com/jchen0102/Antigravity-Native-ZH.git
-cd Antigravity-Native-ZH
-npm run doctor
-npm test
-npm run build
+git clone https://github.com/jchen0102/Antigravity-Native-ZH.git &&
+cd Antigravity-Native-ZH &&
+npm run doctor &&
+npm test &&
+npm run build &&
 bash scripts/install.sh
 ```
 
