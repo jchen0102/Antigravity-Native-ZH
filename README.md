@@ -48,6 +48,8 @@ bash scripts/install.sh
 open "$HOME/Applications/Antigravity Native ZH.app"
 ```
 
+点击 macOS 菜单栏的 **文** 可查看最近一次检测结果。**原生简体中文** 表示内置词典请求、语言接口和预期文案均已确认。**社区翻译** 表示启用了本地社区词典。多个窗口时，结果只代表最近检测到的窗口。
+
 只想临时试用时，跳过安装步骤，直接打开 `build/Antigravity Native ZH.app`。构建产物绑定本机 Node.js 的实际路径和指纹，请勿把生成的应用复制到另一台 Mac。更换 Node.js 后请重新构建并安装。
 
 ## 官方更新与可选重启

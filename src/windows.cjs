@@ -79,10 +79,16 @@ function probeSource(origin, profile) {
   return `(() => {
     if (location.origin !== ${JSON.stringify(origin)} || !(${bridge})) return 'other';
     const api = window.chrome?.i18n;
-    if (!api?.getUILanguage || !document.querySelector('#root')?.childElementCount) return 'loading';
-    const tag = api.getUILanguage();
-    if (tag === 'en' && document.documentElement.lang === 'en') return 'english';
-    if (tag !== 'zh-CN' || document.documentElement.lang !== 'zh-CN') return 'other-language';
+    if (!document.querySelector('#root')?.childElementCount) return 'loading';
+    const tag = api?.getUILanguage?.();
+    const html = document.documentElement.lang;
+    const english = value => /^en(?:-|$)/i.test(value);
+    if (!html) return 'loading';
+    if (english(html) && (!tag || english(tag))) return 'english';
+    if (tag !== 'zh-CN' || html !== 'zh-CN') {
+      if (/^zh(?:-|$)/i.test(html)) return 'already-zh';
+      return 'other-language';
+    }
     const entries = Object.entries(${labels});
     if (!entries.length) return 'already-zh';
     const matched = entries.every(([id, text]) => api.getMessage?.(id) === text);
@@ -92,7 +98,7 @@ function probeSource(origin, profile) {
   })()`;
 }
 
-async function translate(call, frame, origin, profile, isCurrent) {
+async function translate(call, frame, origin, profile, isCurrent, wait = sleep) {
   const expression = probeSource(origin, profile);
   let language;
   for (let n = 0; n < 45 && isCurrent(); n++) {
@@ -102,21 +108,21 @@ async function translate(call, frame, origin, profile, isCurrent) {
     if (language === 'native' || language === 'already-zh' || language === 'other-language') return language;
     // Allow the stock async locale loader to resolve before enabling fallback.
     if (language === 'english' && n >= 8) break;
-    await sleep(150);
+    await wait(150);
   }
-  if (!isCurrent()) return null;
+  if (!isCurrent() || language !== 'english') return null;
   const current = (await call('Page.getFrameTree', {})).frameTree.frame;
   if (current.loaderId !== frame.loaderId || originOf(current.url) !== origin) return null;
   const valid = await call('Runtime.evaluate', {
-    expression: bridge + ' && location.origin === ' + JSON.stringify(origin) +
-      " && !/^zh/i.test(document.documentElement.lang)", returnByValue: true
+    expression: expression + " === 'english'", returnByValue: true
   });
   if (valid?.result?.value !== true || !isCurrent()) return null;
   const world = await call('Page.createIsolatedWorld', {
     frameId: frame.id, worldName: 'Antigravity Native ZH · Community'
   });
   const payload = 'if (window === window.top && location.origin === ' + JSON.stringify(origin) +
-    ') {\n' + communitySource() + '\n}\nwindow.__agyDomTranslatorInitialized === true';
+    ' && /^en(?:-|$)/i.test(document.documentElement.lang)) {\n' + communitySource() +
+    '\n}\nwindow.__agyDomTranslatorInitialized === true';
   const result = await call('Runtime.evaluate', {
     expression: payload, contextId: world.executionContextId, returnByValue: true
   });

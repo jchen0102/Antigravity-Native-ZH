@@ -146,18 +146,47 @@ test('community script compiles, with no network, cookie or filesystem access in
   assert.match(source, /知识工作/);
   assert.doesNotMatch(source, /document\.cookie|XMLHttpRequest|new WebSocket|\bfetch\(|\brequire\(|\beval\(|\binnerHTML\b/);
 });
-test('community fallback is isolated, with no persistent preload', async () => {
+async function simulateWindow({ lang, tag, children = 1, changed }) {
   const seen = [];
+  const document = { documentElement: { lang }, querySelector: () => ({ childElementCount: children }) };
+  const window = {
+    electronNative: { minimize() {} }, extensions: { sendAuthorities() {} },
+    chrome: { i18n: { getUILanguage: () => tag } }
+  };
+  window.top = window;
+  const context = vm.createContext({ window, document, location: { origin } });
   const mode = await translate(async (method, params) => {
     seen.push(method);
-    if (method === 'Page.getFrameTree') return { frameTree: { frame } };
+    if (method === 'Page.getFrameTree') {
+      if (changed) document.documentElement.lang = changed;
+      return { frameTree: { frame } };
+    }
     if (method === 'Page.createIsolatedWorld') return { executionContextId: 123 };
-    if (params.contextId != null) assert.equal(params.contextId, 123);
-    return { result: { value: params.expression.includes('getUILanguage') ? 'english' : true } };
-  }, frame, origin, null, () => true);
+    if (params.contextId != null) {
+      assert.equal(params.contextId, 123);
+      assert.doesNotThrow(() => new vm.Script(params.expression));
+      return { result: { value: true } };
+    }
+    return { result: { value: vm.runInContext(params.expression, context) } };
+  }, frame, origin, null, () => true, async () => {});
+  return { mode, seen };
+}
+test('community fallback is isolated, with no persistent preload', async () => {
+  const { mode, seen } = await simulateWindow({ lang: 'en-US', tag: 'en' });
   assert.equal(mode, 'community');
   assert.equal(seen.at(-2), 'Page.createIsolatedWorld');
   assert(!seen.includes('Page.reload'));
+});
+test('incomplete and non-English windows never receive the community overlay', async () => {
+  for (const input of [
+    { lang: 'en', tag: 'en', children: 0 }, { lang: '', tag: 'en' },
+    { lang: 'zh-CN', tag: 'zh-CN' }, { lang: 'fr', tag: 'fr' },
+    { lang: 'en', tag: 'ja' }, { lang: 'en', tag: 'en', changed: 'zh-CN' }
+  ]) {
+    const { seen, mode } = await simulateWindow(input);
+    assert.notEqual(mode, 'community');
+    assert(!seen.includes('Page.createIsolatedWorld'));
+  }
 });
 test('pipe handles fragmented UTF-8 and consecutive messages', async () => {
   const out = new PassThrough();

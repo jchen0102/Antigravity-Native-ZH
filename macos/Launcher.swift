@@ -7,6 +7,30 @@ final class Launcher: NSObject, NSApplicationDelegate {
   private var buffer = ""
   private var pid: pid_t?
   private var showingAlert = false
+  private lazy var indicator = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+
+  // Report only the most recently detected mode. No profile or page data is persisted.
+  private func showMode(_ mode: String) {
+    let text: String
+    switch mode {
+    case "native": text = "原生简体中文"
+    case "community": text = "社区翻译"
+    case "already-zh": text = "已显示中文，来源未确认"
+    case "other-language": text = "保留当前语言"
+    case "waiting": text = "未确认界面语言"
+    default: text = "正在检测界面语言…"
+    }
+    let title = "Antigravity Native ZH"
+    indicator.button?.title = "文"
+    indicator.button?.toolTip = title + " · " + text
+    let menu = NSMenu()
+    menu.addItem(withTitle: title, action: nil, keyEquivalent: "")
+    menu.addItem(withTitle: "最近检测 · " + text, action: nil, keyEquivalent: "")
+    menu.addItem(.separator())
+    let item = menu.addItem(withTitle: "显示 Antigravity", action: #selector(reveal), keyEquivalent: "")
+    item.target = self
+    indicator.menu = menu
+  }
 
   static func main() {
     let app = NSApplication.shared
@@ -34,6 +58,10 @@ final class Launcher: NSObject, NSApplicationDelegate {
     NSApp.terminate(nil)
   }
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+    reveal()
+    return false
+  }
+  @objc private func reveal() {
     if let app = running, app.processIdentifier == pid {
       app.unhide()
       app.activate(options: [.activateAllWindows])
@@ -41,7 +69,6 @@ final class Launcher: NSObject, NSApplicationDelegate {
         NSWorkspace.shared.open(Integrity.original)
       }
     }
-    return false
   }
   func applicationDidFinishLaunching(_ notification: Notification) {
     if running != nil {
@@ -90,15 +117,22 @@ final class Launcher: NSObject, NSApplicationDelegate {
     while let newline = buffer.firstIndex(of: "\n") {
       let line = String(buffer[..<newline])
       buffer.removeSubrange(...newline)
-      if line.hasPrefix("pid ") { pid = Int32(line.dropFirst(4)) }
+      if line.hasPrefix("pid ") {
+        pid = Int32(line.dropFirst(4))
+        showMode("starting")
+      }
       if line == "failed" {
         finish("未能安全启动原版", "请检查 Google 原版安装位置与签名。可在源码目录执行 npm run doctor。")
         return
       }
-      if line.hasPrefix("ready "), let active = running, active.processIdentifier == pid {
-        active.activate(options: [.activateAllWindows])
+      if line.hasPrefix("ready ") {
+        showMode(String(line.dropFirst(6)))
+        if let active = running, active.processIdentifier == pid {
+          active.activate(options: [.activateAllWindows])
+        }
       }
       if line == "waiting" && helper.isRunning {
+        showMode("waiting")
         alert("未能确认中文界面", "原版会继续运行。请在任务完成后退出，再试一次。")
         if !helper.isRunning { NSApp.terminate(nil) }
       }

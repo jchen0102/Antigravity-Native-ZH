@@ -21,6 +21,8 @@ bash scripts/install.sh
 
 Save your work, let tasks finish and quit the original app with **⌘Q**. Open `~/Applications/Antigravity Native ZH.app`. To test without installing, open the copy in `build/`. To return to the usual behavior, quit and open the original app directly.
 
+Click **文** in the menu bar to see the last detected window's language mode. **原生简体中文** confirms the built-in language resources. **社区翻译** indicates the community fallback.
+
 Build locally. The launcher pins the path and digest of your local Node.js runtime. Rebuild after changing Node.js. Do not redistribute generated app bundles.
 
 ## Support and updates
