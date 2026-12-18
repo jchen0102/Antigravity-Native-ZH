@@ -12,5 +12,19 @@
       "2164994203841288531": "自动化",
       "4704628596011741903": "外观"
     }
+  },
+  {
+    "version": "2.42.0",
+    "archiveSHA256": "bbf8e02cfd449ce29ea0f3276dfc536150321ea5c385bf1d95a436a464961d05",
+    "scriptSHA256": "99440909c1456a2bfd01f9c5afd20f7df7e9cef1efe98c496e40aa7a5e3990d2",
+    "scriptBytes": 15497402,
+    "initializer": "x7e({enabled:b7e(U,aa),storageService:aa(),appConfigLocale:window.__APP_CONFIG__?.locale||void 0})",
+    "functionName": "x7e",
+    "labels": {
+      "2096247590136943930": "设置",
+      "238067182687836859": "新建对话",
+      "2164994203841288531": "自动化",
+      "4704628596011741903": "外观"
+    }
   }
 ]

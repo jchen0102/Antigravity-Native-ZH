@@ -42,12 +42,16 @@ test('requires both Google signature and Gatekeeper validation', () => {
   assert.throws(() => verify(fs.realpathSync(os.tmpdir()), () => { throw Error(); }));
 });
 test('unknown version or archive fails closed', () => {
+  assert.equal(new Set(profiles.map(p => p.version)).size, profiles.length);
+  assert.ok(profiles.some(p => p.version === '2.42.0'));
   for (const p of profiles) {
     assert.equal(selectProfile(p.version, p.archiveSHA256), p);
     assert.equal(selectProfile('99.0.0', p.archiveSHA256), null);
     assert.equal(selectProfile(p.version, 'different'), null);
     assert.match(p.scriptSHA256, /^[a-f0-9]{64}$/);
     assert.match(p.archiveSHA256, /^[a-f0-9]{64}$/);
+    assert.match(p.functionName, /^[a-zA-Z_$][\w$]*$/);
+    assert.ok(p.initializer.startsWith(p.functionName + '({enabled:'));
     assert.equal(Object.keys(p.labels).length, 4);
   }
 });

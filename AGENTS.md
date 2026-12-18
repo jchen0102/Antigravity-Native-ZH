@@ -17,14 +17,14 @@
 - 使用下方固定版本。若已有可信的同版本干净源码，可在该目录继续。不要覆盖、清理或切换别人已有的工作目录。下面的命令会在当前可写目录新建源码目录，保留它用于诊断和卸载。
 
 ```bash
-git clone --depth 1 --branch v0.1.1 https://github.com/jchen0102/Antigravity-Native-ZH.git Antigravity-Native-ZH-v0.1.1 &&
-cd Antigravity-Native-ZH-v0.1.1 &&
+git clone --depth 1 --branch v0.1.2 https://github.com/jchen0102/Antigravity-Native-ZH.git Antigravity-Native-ZH-v0.1.2 &&
+cd Antigravity-Native-ZH-v0.1.2 &&
 git describe --tags --exact-match
 ```
 
 ## 2. 检查并安装
 
-确认命令成功且输出 `v0.1.1`。以下命令都在该源码目录中运行。阅读 [安全说明](SECURITY.md)、[入口](Install.command) 和 [安装脚本](scripts/install.sh)。无需 `npm install`。先做只读检查。
+确认命令成功且输出 `v0.1.2`。以下命令都在该源码目录中运行。阅读 [安全说明](SECURITY.md)、[入口](Install.command) 和 [安装脚本](scripts/install.sh)。无需 `npm install`。先做只读检查。
 
 ```bash
 bash Install.command --check
