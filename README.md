@@ -16,11 +16,11 @@
 >
 > [Google Antigravity 附加服务条款第 6 条](https://antigravity.google/terms/)禁止修改或绕过运行环境。Google 未明确豁免这类界面汉化。若被认定违规，**Antigravity 访问权限可能被暂停**。如需避免这项风险，请直接使用 Google 原版。详见[风险、隐私与停用方式](SECURITY.md)。
 
-**首次安装** · 阅读风险说明后，可将下面的提示交给能操作你 Mac 的编程 Agent，或 [下载 v0.1.2 源码 ZIP](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.2.zip)，解压后双击 `Install.command`。
+**首次安装** · 阅读风险说明后，可将下面的提示交给能操作你 Mac 的编程 Agent，或 [下载 v0.1.3 源码 ZIP](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.3.zip)，解压后双击 `Install.command`。
 
 ```text
 请阅读 https://github.com/jchen0102/Antigravity-Native-ZH/blob/main/AGENTS.md
-先说明运行时修改和 Antigravity 权限暂停风险。经我确认后，在我的 Mac 上安装并验证 v0.1.2。
+先说明运行时修改和 Antigravity 权限暂停风险。经我确认后，在我的 Mac 上安装并验证 v0.1.3。
 保留原版签名、更新设置和当前会话，不启用后台重启。最后报告实际语言状态。
 ```
 
@@ -32,12 +32,12 @@
 
 | 客户端状态 | 启动表现 |
 | --- | --- |
-| macOS 2.41.2 / 2.42.0，版本、应用资源和界面脚本均匹配 | 优先加载 Google 内置简中词典 |
+| macOS 2.41.2 / 2.42.0 / 2.43.0，版本、应用资源和界面脚本均匹配 | 优先加载 Google 内置简中词典 |
 | 未知版本、脚本变动或启动时机不匹配 | 保留原始脚本。主界面仍为英文时尝试社区翻译 |
 | 原版已是中文 | 保留中文界面，避免叠加社区翻译 |
 | Google 签名或 Gatekeeper 校验失败 | 停止启动，提示检查原版安装 |
 
-`2.41.2` Apple Silicon 正式版已完成原型实机与公开版校验；`2.42.0` Apple Silicon 正式版已核对应用资源、内置 `zh-CN.json` 词典及 `main.js` 内存替换结果，并通过本机构建与隔离测试（Intel、其他版本及未来跨版本更新仍需验证）。部分原生菜单、远程窗口、插件和产品名称可能保留英文。
+`2.41.2` Apple Silicon 正式版已完成原型实机与公开版校验；`2.42.0` 和 `2.43.0` Apple Silicon 正式版已核对应用资源、内置 `zh-CN.json` 词典及 `main.js` 内存替换结果，并通过本机构建与隔离测试（Intel、其他版本及未来跨版本更新仍需验证）。部分原生菜单、远程窗口、插件和产品名称可能保留英文。
 
 ## 三个项目怎么选
 
@@ -55,10 +55,10 @@
 
 先安装 [Google Antigravity 桌面版](https://antigravity.google/download)、Xcode Command Line Tools 和可信来源的 [Node.js 22+](https://nodejs.org/)。无需 sudo 或 npm 第三方依赖。请在可信的源码目录运行命令，保留 macOS 安全防护。
 
-**首次安装** 可在终端复制下面一行。它固定到 v0.1.2，检查环境、运行测试、构建并安装。仅在原版未运行时请求打开，不会覆盖已有启动器。
+**首次安装** 可在终端复制下面一行。它固定到 v0.1.3，检查环境、运行测试、构建并安装。仅在原版未运行时请求打开，不会覆盖已有启动器。
 
 ```bash
-git clone --depth 1 --branch v0.1.2 https://github.com/jchen0102/Antigravity-Native-ZH.git Antigravity-Native-ZH-v0.1.2 && cd Antigravity-Native-ZH-v0.1.2 && bash Install.command
+git clone --depth 1 --branch v0.1.3 https://github.com/jchen0102/Antigravity-Native-ZH.git Antigravity-Native-ZH-v0.1.3 && cd Antigravity-Native-ZH-v0.1.3 && bash Install.command
 ```
 
 在已下载的源码目录里，运行 `bash Install.command --check` 只检查环境，运行 `bash Install.command --install-only` 安装但不打开应用。**需要逐步构建或参与开发** 时，可使用下面的主分支流程。

@@ -44,6 +44,7 @@ test('requires both Google signature and Gatekeeper validation', () => {
 test('unknown version or archive fails closed', () => {
   assert.equal(new Set(profiles.map(p => p.version)).size, profiles.length);
   assert.ok(profiles.some(p => p.version === '2.42.0'));
+  assert.ok(profiles.some(p => p.version === '2.43.0'));
   for (const p of profiles) {
     assert.equal(selectProfile(p.version, p.archiveSHA256), p);
     assert.equal(selectProfile('99.0.0', p.archiveSHA256), null);

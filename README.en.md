@@ -13,10 +13,10 @@ Some menus, plugins, remote windows and product names can remain in English.
 
 ## Quick start
 
-Ask a coding agent running on your Mac to follow [AGENTS.md](AGENTS.md) or [download v0.1.2](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.2.zip), extract it and double-click `Install.command`.
+Ask a coding agent running on your Mac to follow [AGENTS.md](AGENTS.md) or [download v0.1.3](https://github.com/jchen0102/Antigravity-Native-ZH/archive/refs/tags/v0.1.3.zip), extract it and double-click `Install.command`.
 
 ```text
-Read https://github.com/jchen0102/Antigravity-Native-ZH/blob/main/AGENTS.md and explain the runtime changes and potential suspension of Antigravity access. Once I confirm, install and verify v0.1.2 on my Mac. Preserve the Google signature, update settings and my running session. Leave automatic relaunch disabled. Report the observed language mode.
+Read https://github.com/jchen0102/Antigravity-Native-ZH/blob/main/AGENTS.md and explain the runtime changes and potential suspension of Antigravity access. Once I confirm, install and verify v0.1.3 on my Mac. Preserve the Google signature, update settings and my running session. Leave automatic relaunch disabled. Report the observed language mode.
 ```
 
 The first-install entry point checks prerequisites, runs tests, builds locally and requests launch only when the original app is not running. It refuses to overwrite an existing launcher. From the source directory use `bash Install.command --check` for diagnostics only, or `bash Install.command --install-only` to skip opening the launcher. Keep macOS security protections enabled.
@@ -42,7 +42,7 @@ Build locally. The launcher pins the path and digest of your local Node.js runti
 
 ## Support and updates
 
-- A prototype was tested on the official 2.41.2 Apple Silicon build, and the 2.42.0 Apple Silicon official resources, built-in `zh-CN.json` catalog, and `main.js` in-memory selection were verified against this release along with local build and isolated tests. Intel and real upgrades to future versions remain unverified.
+- A prototype was tested on the official 2.41.2 Apple Silicon build, and the 2.42.0 and 2.43.0 Apple Silicon official resources, built-in `zh-CN.json` catalog, and `main.js` in-memory selection were verified against this release along with local build and isolated tests. Intel and real upgrades to future versions remain unverified.
 - Unrecognized builds skip the native transformation. An English main window can fall back to the bundled community translator. Original launch failures never trigger a forced quit.
 - Google handles updates. Reopen through the launcher after updates if needed. An optional per-user LaunchAgent can request a normal quit and relaunch after a verified ShipIt update. This is disabled by default. Avoid enabling multiple watchers.
 - Run `bash scripts/handoff.sh enable`, `status` or `disable` from this checkout. Disable it before replacing the launcher, then opt in again to pin the new build.
